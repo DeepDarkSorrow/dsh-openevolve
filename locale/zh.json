@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenEvolve 进化",
+    "description": "在 DSH 中运行 OpenEvolve 进化搜索。Agent 根据任务生成初始程序与评估器并执行自检，经批准后由本地 sidecar 进程启动进化。左侧「进化」页展示历史运行及最优程序，右侧面板实时显示迭代进度、最优分数、岛屿分布与事件流。"
+  }
+}

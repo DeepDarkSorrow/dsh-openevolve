@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenEvolve Evolution",
+    "description": "Run OpenEvolve evolutionary search inside DSH. The agent prepares the seed program and evaluator, performs the self-check, and starts the sidecar after approval. The Evolution page lists previous runs and their best programs; the side panel reports iteration progress, best score, island distribution, and the event stream in real time."
+  }
+}

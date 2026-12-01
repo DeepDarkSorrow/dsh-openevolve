@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-openevolve
+      name: '@deepdarksorrow/dsh-openevolve'
+      config: {}
