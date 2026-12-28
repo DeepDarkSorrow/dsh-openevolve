@@ -16,6 +16,10 @@
 `dsh.client` 负责加载侧边栏 UI。启用后，侧边栏会出现 **进化**（英文界面为
 **Evolution**）页面。
 
+本版本面向 DSH `0.4.0-rc.1` 及后续 0.4 版本（`engines.dsh: ^0.4.0-rc.1`）。
+插件路由改用 DSH 的路由级 `auth: 'required'` 鉴权策略，不再调用已移除的
+`connection.requestRejection` 钩子。
+
 ## 语言
 
 插件跟随 DSH 的全局语言（**设置 → 通用 → 语言**），自身没有单独的语言设置。

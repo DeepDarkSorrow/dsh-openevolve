@@ -1,8 +1,11 @@
 {
   "name": "@deepdarksorrow/dsh-openevolve",
-  "version": "0.6.7",
+  "version": "0.6.8",
   "private": true,
   "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
   "description": "DeepSeek Harness (DSH) plugin: run OpenEvolve evolutionary search from a workspace and watch it live in the sidebar.",
   "license": "MIT",
   "author": "DeepDarkSorrow",

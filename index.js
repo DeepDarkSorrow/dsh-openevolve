@@ -3,7 +3,7 @@
  *
  * Owns the run directories (`<workspace>/evolution/runs/<id>/`), talks to the
  * interpreter the user chose, launches the sidecar that drives OpenEvolve, and
- * serves the two sidebars over one cookie-gated JSON route. The agent reaches
+ * serves the two sidebars over one authenticated JSON route. The agent reaches
  * the same operations through the `openevolve` tool; approval is deliberately
  * absent from that tool because only the user may grant it.
  */
@@ -47,8 +47,8 @@ import { llmEnv, publicSettings, readSettings, saveSettings, settingsPath } from
 
 export const name = 'openevolve'
 
-/** The route carrier, the trust fence in front of it, and the tool registry. */
-export const inject = ['webServer', 'connection', 'tools']
+/** The route carrier, the skill catalog, and the tool registry. */
+export const inject = ['webServer', 'skills', 'tools']
 
 const ROUTE_PREFIX = '/evolve'
 const MAX_BODY_BYTES = 256 * 1024
@@ -95,7 +95,6 @@ function nowIso() {
 }
 
 export function apply(ctx) {
-  const connection = () => Reflect.get(ctx, 'connection')
   /** Child processes this plugin started, keyed by runId, for exit bookkeeping. */
   const children = new Map()
   // Self-checks re-run automatically after a settings/code save. One run costs four or
@@ -1465,12 +1464,6 @@ export function apply(ctx) {
   }
 
   const handler = async (req, res) => {
-    const rejection = connection()?.requestRejection?.(req)
-    if (rejection) {
-      res.statusCode = rejection
-      res.end()
-      return
-    }
     const url = new URL(req.url || '/', 'http://127.0.0.1')
     const segments = url.pathname
       .slice(ROUTE_PREFIX.length)
@@ -1611,7 +1604,12 @@ export function apply(ctx) {
     }
   }
 
-  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, handler }), 'openevolve: evolve route')
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'prefix',
+    path: ROUTE_PREFIX,
+    auth: 'required',
+    handler,
+  }), 'openevolve: evolve route')
 
   /* ------------------------------------------------------------------ skill */
 
@@ -1636,8 +1634,6 @@ export function apply(ctx) {
     },
   ]
   ctx.effect(() => {
-    const skills = typeof ctx.get === 'function' ? ctx.get('skills') : null
-    if (!skills || typeof skills.register !== 'function') return () => {}
     const disposers = []
     for (const item of SKILLS) {
       let content = ''
@@ -1646,7 +1642,7 @@ export function apply(ctx) {
       } catch {
         continue
       }
-      const dispose = skills.register({
+      const dispose = ctx.skills.register({
         name: item.name,
         description: item.description,
         content,

@@ -18,6 +18,10 @@ directory as a local bundle, or at the published Git repository. It declares a
 `dsh.bundle.patch` that registers the host plugin, and `dsh.client` loads the sidebar UI.
 After enabling it, the **Evolution** (`进化`) page appears in the sidebar.
 
+This release targets DSH `0.4.0-rc.1` and later 0.4 releases (`engines.dsh:
+^0.4.0-rc.1`). The plugin route now uses DSH's route-level `auth: 'required'`
+policy instead of the removed `connection.requestRejection` hook.
+
 ## Language
 
 The plugin follows DSH's global language (**Settings → General → Language**) and has no
